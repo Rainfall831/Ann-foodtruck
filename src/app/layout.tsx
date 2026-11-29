@@ -19,6 +19,7 @@ const body = Figtree({
 });
 
 export const metadata: Metadata = {
+  // siteSeo.siteUrl is always a validated absolute origin (see resolveSiteUrl)
   metadataBase: new URL(siteSeo.siteUrl),
   title: {
     default: siteSeo.defaultTitle,

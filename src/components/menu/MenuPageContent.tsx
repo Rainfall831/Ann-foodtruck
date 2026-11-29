@@ -52,12 +52,12 @@ export function MenuPageContent({
             Ready to order?
           </h2>
           <p className="mt-2 max-w-xl text-[var(--color-muted)]">
-            Order Now opens a placeholder external URL. Replace{" "}
-            <code className="text-sm">contact.orderUrl</code> when a real ordering
-            vendor is chosen.
+            Order Now goes to Contact for now. Point{" "}
+            <code className="text-sm">contact.orderUrl</code> at Toast, Square, or
+            your ordering vendor when ready.
           </p>
           <div className="mt-6">
-            <Button href={contact.orderUrl} external variant="primary">
+            <Button href={contact.orderUrl} variant="primary">
               Order Now
             </Button>
           </div>

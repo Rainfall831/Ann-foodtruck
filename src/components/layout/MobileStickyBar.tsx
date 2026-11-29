@@ -28,10 +28,8 @@ export function MobileStickyBar() {
           <MapPinned className="size-5" aria-hidden />
           Directions
         </Link>
-        <a
+        <Link
           href={contact.orderUrl}
-          target="_blank"
-          rel="noopener noreferrer"
           className="flex flex-col items-center gap-1 bg-[var(--color-accent)] py-3 text-[11px] font-semibold uppercase tracking-wide text-white transition hover:bg-[var(--color-accent-hover)]"
           onClick={() => {
             trackCtaClick("order_now", "sticky_bar");
@@ -40,7 +38,7 @@ export function MobileStickyBar() {
         >
           <ExternalLink className="size-5" aria-hidden />
           Order Now
-        </a>
+        </Link>
       </nav>
     </div>
   );

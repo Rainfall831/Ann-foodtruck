@@ -1,4 +1,5 @@
 import type { Branding, SiteSeo, AnalyticsConfig, NavItem } from "@/types";
+import { resolveSiteUrl } from "@/lib/site-url";
 
 export const branding: Branding = {
   name: "Ann's",
@@ -21,8 +22,8 @@ export const navigation: NavItem[] = [
 ];
 
 export const siteSeo: SiteSeo = {
-  // PLACEHOLDER — replace with production domain
-  siteUrl: "https://anns-foodtruck.example.com",
+  // Production: NEXT_PUBLIC_SITE_URL (or Netlify URL) — never leave example.com live
+  siteUrl: resolveSiteUrl(),
   defaultTitle: "Ann's Food Truck | Bold Street Food",
   titleTemplate: "%s | Ann's Food Truck",
   description:

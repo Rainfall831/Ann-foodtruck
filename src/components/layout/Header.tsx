@@ -79,7 +79,6 @@ export function Header({
         <div className="hidden items-center gap-3 lg:flex">
           <Button
             href={contact.orderUrl}
-            external
             variant="primary"
             onClick={() => trackCtaClick("order_now", "header")}
           >
@@ -126,7 +125,6 @@ export function Header({
           <div className="pt-4">
             <Button
               href={contact.orderUrl}
-              external
               variant="primary"
               className="w-full"
               onClick={() => trackCtaClick("order_now", "mobile_nav")}
