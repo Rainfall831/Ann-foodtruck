@@ -20,7 +20,7 @@ export function BrandIntro() {
         </div>
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
-            The truck
+            The kitchen
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-4xl leading-none tracking-tight text-[var(--color-ink)] sm:text-5xl">
             Meet {branding.name}

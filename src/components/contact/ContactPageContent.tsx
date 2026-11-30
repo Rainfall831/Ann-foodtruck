@@ -22,7 +22,7 @@ export function ContactPageContent({
     <Section
       eyebrow="Contact"
       title="Say hello"
-      description="Reach the truck for general questions. Catering inquiries prefer the Catering form."
+      description="Call for orders and questions. Catering inquiries can also use the Catering form."
     >
       <div className="grid gap-12 lg:grid-cols-2">
         <ContactForm />
@@ -43,13 +43,20 @@ export function ContactPageContent({
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 text-[var(--color-ink)] transition hover:text-[var(--color-accent)]"
-                >
-                  <Mail className="size-4" aria-hidden />
-                  {contact.email}
-                </a>
+                {contact.email.toLowerCase().includes("tbd") ? (
+                  <span className="inline-flex items-center gap-2 text-[var(--color-muted)]">
+                    <Mail className="size-4" aria-hidden />
+                    {contact.email}
+                  </span>
+                ) : (
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="inline-flex items-center gap-2 text-[var(--color-ink)] transition hover:text-[var(--color-accent)]"
+                  >
+                    <Mail className="size-4" aria-hidden />
+                    {contact.email}
+                  </a>
+                )}
               </li>
             </ul>
             <p className="mt-3 text-sm text-[var(--color-muted)]">
@@ -61,17 +68,23 @@ export function ContactPageContent({
             <h2 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
               Social
             </h2>
-            <div className="mt-4 flex gap-3">
-              <Social href={contact.social.instagram} label="Instagram">
-                <InstagramIcon className="size-5" />
-              </Social>
-              <Social href={contact.social.facebook} label="Facebook">
-                <FacebookIcon className="size-5" />
-              </Social>
-              <Social href={contact.social.twitter} label="X / Twitter">
-                <XIcon className="size-5" />
-              </Social>
-            </div>
+            {contact.social.instagram.startsWith("#") ? (
+              <p className="mt-4 text-sm text-[var(--color-muted)]">
+                Social profiles TBD — not provided yet.
+              </p>
+            ) : (
+              <div className="mt-4 flex gap-3">
+                <Social href={contact.social.instagram} label="Instagram">
+                  <InstagramIcon className="size-5" />
+                </Social>
+                <Social href={contact.social.facebook} label="Facebook">
+                  <FacebookIcon className="size-5" />
+                </Social>
+                <Social href={contact.social.twitter} label="X / Twitter">
+                  <XIcon className="size-5" />
+                </Social>
+              </div>
+            )}
           </div>
 
           <div>

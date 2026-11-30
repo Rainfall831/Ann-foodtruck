@@ -5,7 +5,7 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Gallery",
-  "Photos of Ann's food, truck, prep, and events. Placeholder Unsplash imagery with lightbox view.",
+  "Caribbean Dreamz gallery — stock food imagery until client photos arrive.",
   "/gallery",
 );
 

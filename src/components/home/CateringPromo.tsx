@@ -7,7 +7,7 @@ export function CateringPromo() {
     <Section className="bg-[var(--color-ink)] text-[var(--color-paper)]">
       <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-gold)]">
             Catering
           </p>
           <h2 className="font-[family-name:var(--font-display)] text-4xl leading-none tracking-tight sm:text-5xl">
@@ -26,7 +26,7 @@ export function CateringPromo() {
           </ul>
           <div className="mt-8">
             <Button href="/catering" variant="primary">
-              Plan an event
+              See tray pricing
             </Button>
           </div>
         </div>
@@ -35,8 +35,8 @@ export function CateringPromo() {
             Weddings · Birthdays · Corporate · Private
           </p>
           <p className="mt-4 text-sm leading-relaxed text-stone-400">
-            Placeholder packages and inquiry form on the Catering page. Mock submit
-            only — no live booking endpoint yet.
+            Half tray and full tray menus on the Catering page. Inquiry form is mock-submit
+            for now — call 631-452-3383 to book.
           </p>
         </div>
       </div>

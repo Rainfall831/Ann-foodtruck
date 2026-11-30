@@ -2,9 +2,11 @@ import Image from "next/image";
 import type { MenuItem } from "@/types";
 import { Badge } from "@/components/ui/Badge";
 import { DietaryTags } from "@/components/ui/DietaryTags";
-import { cn, formatPrice } from "@/lib/format";
+import { cn, formatMenuPrice, formatPrice } from "@/lib/format";
 
 export function MenuItemCard({ item }: { item: MenuItem }) {
+  const hasTiers = Boolean(item.sizes && item.sizes.length > 1);
+
   return (
     <article
       className={cn(
@@ -36,13 +38,30 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
               {item.soldOut && <Badge tone="danger">Sold out</Badge>}
             </div>
           </div>
-          <p className="text-base font-semibold text-[var(--color-accent)]">
-            {formatPrice(item.price)}
-          </p>
+          <div className="text-right">
+            <p className="text-base font-semibold text-[var(--color-accent)]">
+              {formatMenuPrice(item)}
+            </p>
+            {hasTiers && (
+              <p className="mt-0.5 text-xs text-[var(--color-muted)]">
+                {item.sizes!.map((s) => s.label).join(" / ")}
+              </p>
+            )}
+          </div>
         </div>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--color-muted)] sm:text-base">
           {item.description}
         </p>
+        {hasTiers && (
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--color-ink)]">
+            {item.sizes!.map((tier) => (
+              <li key={tier.label}>
+                <span className="text-[var(--color-muted)]">{tier.label}:</span>{" "}
+                <span className="font-medium">{formatPrice(tier.price)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-4">
           <DietaryTags labels={item.dietary} />
         </div>

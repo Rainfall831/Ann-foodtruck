@@ -4,7 +4,7 @@ import type { MenuItem } from "@/types";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { DietaryTags } from "@/components/ui/DietaryTags";
-import { formatPrice } from "@/lib/format";
+import { formatMenuPrice } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 
 export function FeaturedMenu({ items }: { items: MenuItem[] }) {
@@ -12,7 +12,7 @@ export function FeaturedMenu({ items }: { items: MenuItem[] }) {
     <Section
       eyebrow="On the board"
       title="Featured plates"
-      description="A short list of crowd favorites. Full menu prices and seasonal notes live on the Menu page."
+      description="Crowd favorites from the Caribbean Dreamz board. Full prices and Regular / Large tiers live on the Menu page."
     >
       <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {items.slice(0, 4).map((item, index) => (
@@ -41,7 +41,7 @@ export function FeaturedMenu({ items }: { items: MenuItem[] }) {
                   {item.name}
                 </h3>
                 <p className="shrink-0 text-sm font-semibold text-[var(--color-accent)]">
-                  {formatPrice(item.price)}
+                  {formatMenuPrice(item)}
                 </p>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">

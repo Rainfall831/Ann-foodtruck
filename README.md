@@ -1,49 +1,26 @@
-# Ann's Food Truck
+# Caribbean Dreamz Jamaican Food
 
-Production-ready marketing site for **Ann's** — a premium street-food food truck brand. Built with Next.js (App Router), TypeScript, Tailwind CSS, and Lucide icons.
+Marketing site for **Caribbean Dreamz** — Jamaican plates and half/full-tray catering. Built with Next.js (App Router), TypeScript, Tailwind CSS, and Lucide icons.
 
-## Quick start
+Production: [ann-foodtruck.netlify.app](https://ann-foodtruck.netlify.app)
+
+## Content
+
+Business data lives in `src/data/*` (menu, catering trays, branding, contact). Swap values there without rewriting UI.
+
+Menu and catering prices come from the client flyer at `public/menu/caribbean-dreamz-menu.jpg`.
+
+## Develop
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
 ```bash
-npm run lint
 npm run build
-npm start
 ```
 
-## Replace business content
+## Deploy
 
-All placeholder business data lives under `src/data/`:
-
-| File | Contents |
-|------|----------|
-| `branding.ts` | Name, tagline, nav, SEO, analytics stub |
-| `menu.ts` | Categories & menu items |
-| `locations.ts` | Stops, geo, directions URLs, events |
-| `schedule.ts` | Weekly hours + timezone (`America/New_York`) |
-| `catering.ts` | Packages & event types |
-| `contact.ts` | Phone, email, order URL, socials |
-| `testimonials.ts` | **Sample only** — labeled as placeholder |
-| `gallery.ts` / `about.ts` | Imagery & story copy |
-
-Components read through a typed repository layer (`src/repositories/`) so a future Supabase + dashboard can swap in without rewriting UI.
-
-## Mock vs real
-
-- Catering & contact forms: **mock submit only** (client validation + success UI).
-- Order Now: placeholder external URL (`contact.orderUrl`).
-- Map: visual placeholder until Maps/Mapbox keys exist.
-- Analytics: stubbed in `src/lib/analytics.ts` — disabled by default.
-- Testimonials: explicitly labeled sample / not verified.
-
-## Stack notes
-
-- Open/closed status is computed client-side from `schedule.ts` + timezone.
-- Mobile sticky action bar: Menu · Directions · Order Now.
-- SEO: per-page metadata, Open Graph, `sitemap.ts`, `robots.ts`, LocalBusiness JSON-LD.
+Netlify + `@netlify/plugin-nextjs`. Set `NEXT_PUBLIC_SITE_URL` when a custom domain goes live.

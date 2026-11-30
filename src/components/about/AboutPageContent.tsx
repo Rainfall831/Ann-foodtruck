@@ -9,7 +9,7 @@ export function AboutPageContent({ content }: { content: AboutContent }) {
       <Section
         eyebrow="About"
         title={`The ${branding.name} story`}
-        description="Placeholder brand narrative — swap copy and portraits without touching layout."
+        description="Origin story is still placeholder until the client provides the real narrative."
       >
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
           <div className="space-y-4 text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">
@@ -61,7 +61,7 @@ export function AboutPageContent({ content }: { content: AboutContent }) {
       <Section
         eyebrow="Team"
         title="Who’s at the window"
-        description="Placeholder team bios and photos."
+        description="Team names TBD — sample slot until real bios arrive."
         className="bg-[var(--color-wash)]"
       >
         <ul className="grid gap-8 md:grid-cols-3">

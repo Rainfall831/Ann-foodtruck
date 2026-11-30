@@ -23,7 +23,7 @@ export function pageMetadata(
           url: siteSeo.ogImage,
           width: 1200,
           height: 630,
-          alt: `${branding.name} food truck`,
+          alt: `${branding.name} Jamaican Food`,
         },
       ],
     },
@@ -45,9 +45,11 @@ export function localBusinessJsonLd() {
     image: siteSeo.ogImage,
     url: siteSeo.siteUrl,
     telephone: contact.phone,
-    email: contact.email,
+    ...(contact.email.toLowerCase().includes("tbd")
+      ? {}
+      : { email: contact.email }),
     description: branding.description,
-    servesCuisine: ["Street Food", "American", "Mexican-inspired"],
+    servesCuisine: ["Jamaican", "Caribbean", "Street Food"],
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -62,11 +64,11 @@ export function localBusinessJsonLd() {
       latitude: primary.geo.lat,
       longitude: primary.geo.lng,
     },
-    // PLACEHOLDER — replace with real sameAs / social profiles
+    // Social sameAs omitted until real profiles are provided (currently TBD)
     sameAs: [
       contact.social.instagram,
       contact.social.facebook,
       contact.social.twitter,
-    ],
+    ].filter((url) => url.startsWith("http")),
   };
 }

@@ -4,7 +4,7 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Menu",
-  "Browse Ann's street-food menu — handhelds, bowls, sides, and drinks. Placeholder prices ready to replace.",
+  "Caribbean Dreamz menu — oxtail, goat, jerk chicken, curry, snapper, and more. Real flyer prices.",
   "/menu",
 );
 

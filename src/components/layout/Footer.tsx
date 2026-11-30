@@ -60,32 +60,40 @@ export function Footer({
               </a>
             </li>
             <li>
-              <a
-                href={`mailto:${contact.email}`}
-                className="transition hover:text-white"
-              >
-                {contact.email}
-              </a>
+              {contact.email.toLowerCase().includes("tbd") ? (
+                <span className="text-stone-400">{contact.email}</span>
+              ) : (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="transition hover:text-white"
+                >
+                  {contact.email}
+                </a>
+              )}
             </li>
           </ul>
-          <div className="mt-5 flex gap-3">
-            <SocialLink href={contact.social.instagram} label="Instagram">
-              <InstagramIcon className="size-5" />
-            </SocialLink>
-            <SocialLink href={contact.social.facebook} label="Facebook">
-              <FacebookIcon className="size-5" />
-            </SocialLink>
-            <SocialLink href={contact.social.twitter} label="X / Twitter">
-              <XIcon className="size-5" />
-            </SocialLink>
-          </div>
+          {contact.social.instagram.startsWith("#") ? (
+            <p className="mt-5 text-xs text-stone-500">Social profiles TBD</p>
+          ) : (
+            <div className="mt-5 flex gap-3">
+              <SocialLink href={contact.social.instagram} label="Instagram">
+                <InstagramIcon className="size-5" />
+              </SocialLink>
+              <SocialLink href={contact.social.facebook} label="Facebook">
+                <FacebookIcon className="size-5" />
+              </SocialLink>
+              <SocialLink href={contact.social.twitter} label="X / Twitter">
+                <XIcon className="size-5" />
+              </SocialLink>
+            </div>
+          )}
         </div>
       </Container>
 
       <div className="border-t border-stone-700">
         <Container className="flex flex-col gap-2 py-5 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {branding.legalName}. Placeholder site for client content swap.
+            © {branding.legalName}. Call {contact.phone}.
           </p>
           <p>Built for conversion · Mobile-first · No live payments</p>
         </Container>

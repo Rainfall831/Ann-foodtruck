@@ -1,18 +1,19 @@
 import type { ContactInfo } from "@/types";
 
 export const contact: ContactInfo = {
-  // PLACEHOLDER contact details — replace before launch
-  phone: "(555) 014-2682",
-  phoneHref: "tel:+15550142682",
-  email: "hello@ann-foodtruck.netlify.app",
+  phone: "(631) 452-3383",
+  phoneHref: "tel:+16314523383",
+  // TBD — client email not provided yet
+  email: "email TBD",
   // Ordering CTA — use on-site contact until Toast/Square (or similar) is wired
   orderUrl: "/contact",
   social: {
-    instagram: "https://instagram.com/",
-    facebook: "https://facebook.com/",
-    twitter: "https://x.com/",
-    tiktok: "https://tiktok.com/",
+    // TBD — social profiles not provided yet
+    instagram: "#social-tbd",
+    facebook: "#social-tbd",
+    twitter: "#social-tbd",
+    tiktok: "#social-tbd",
   },
   responseNote:
-    "We usually reply within one business day. Placeholder hours for customer service.",
+    "Call 631-452-3383 to order or inquire. Email and social profiles TBD — not provided yet.",
 };

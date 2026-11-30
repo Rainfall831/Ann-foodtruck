@@ -4,7 +4,7 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Locations & Schedule",
-  "Find Ann's food truck — today's stop, weekly schedule, festivals, and directions.",
+  "Find Caribbean Dreamz — today's stop, weekly schedule, and festival appearances. Locations still placeholder.",
   "/locations",
 );
 

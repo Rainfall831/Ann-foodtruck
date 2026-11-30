@@ -1,8 +1,9 @@
 import {
   aboutContent,
   branding,
+  cateringCategories,
   cateringEventTypes,
-  cateringPackages,
+  cateringTrayItems,
   contact,
   events,
   galleryImages,
@@ -64,8 +65,11 @@ const scheduleRepo: ScheduleRepository = {
 };
 
 const cateringRepo: CateringRepository = {
-  async getPackages() {
-    return cateringPackages;
+  async getTrayItems() {
+    return cateringTrayItems;
+  },
+  async getCategories() {
+    return [...cateringCategories].sort((a, b) => a.sortOrder - b.sortOrder);
   },
   async getEventTypes() {
     return cateringEventTypes;

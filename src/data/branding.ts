@@ -2,13 +2,13 @@ import type { Branding, SiteSeo, AnalyticsConfig, NavItem } from "@/types";
 import { resolveSiteUrl } from "@/lib/site-url";
 
 export const branding: Branding = {
-  name: "Ann's",
-  shortName: "Ann's",
-  legalName: "Ann's Food Truck LLC",
-  tagline: "Bold street food. Wherever the truck lands.",
+  name: "Caribbean Dreamz",
+  shortName: "Dreamz",
+  legalName: "Caribbean Dreamz Jamaican Food",
+  tagline: "Jamaican food. Bold spice. Real plates.",
   description:
-    "Ann's is a rolling kitchen serving fire-kissed plates, seasonal specials, and big flavor from the curb. Placeholder business copy — swap with the real brand story anytime.",
-  logoText: "ANN'S",
+    "Caribbean Dreamz serves Jamaican classics — oxtail, jerk chicken, curry, snapper, and more — plus half- and full-tray catering for gatherings of every size.",
+  logoText: "CARIBBEAN DREAMZ",
   logoSrc: null,
 };
 
@@ -24,12 +24,11 @@ export const navigation: NavItem[] = [
 export const siteSeo: SiteSeo = {
   // Production: NEXT_PUBLIC_SITE_URL (or Netlify URL) — never leave example.com live
   siteUrl: resolveSiteUrl(),
-  defaultTitle: "Ann's Food Truck | Bold Street Food",
-  titleTemplate: "%s | Ann's Food Truck",
+  defaultTitle: "Caribbean Dreamz | Jamaican Food",
+  titleTemplate: "%s | Caribbean Dreamz",
   description:
-    "Find Ann's food truck for bold street food, weekly locations, catering, and seasonal specials. Placeholder site ready for real business details.",
-  ogImage:
-    "https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&w=1200&q=80",
+    "Caribbean Dreamz Jamaican Food — oxtail, jerk chicken, curry, snapper, and catering trays. Call 631-452-3383.",
+  ogImage: "/menu/caribbean-dreamz-menu.jpg",
   locale: "en_US",
 };
 
