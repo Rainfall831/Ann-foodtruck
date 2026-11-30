@@ -9,8 +9,8 @@ import { pageMetadata } from "@/lib/seo";
 import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
-  "Bold street food on wheels",
-  "Ann's food truck — featured plates, today's location, catering, and sample testimonials. Placeholder content ready to swap.",
+  "Jamaican Food",
+  "Caribbean Dreamz Jamaican Food — oxtail, jerk chicken, curry, snapper, catering trays. Call 631-452-3383.",
   "/",
 );
 

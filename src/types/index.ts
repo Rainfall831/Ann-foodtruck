@@ -1,4 +1,4 @@
-/** Shared domain types for Ann's Food Truck.
+/** Shared domain types for Caribbean Dreamz.
  * Designed so a future Supabase-backed repository can return the same shapes.
  */
 
@@ -53,11 +53,19 @@ export interface NavItem {
   href: string;
 }
 
+export interface MenuSizeTier {
+  label: string;
+  price: number;
+}
+
 export interface MenuItem {
   id: string;
   name: string;
   description: string;
+  /** Primary / lowest price (also used when sizes is absent) */
   price: number;
+  /** Optional plate size tiers — when set, UI shows every tier */
+  sizes?: MenuSizeTier[];
   categoryId: string;
   imageSrc: string;
   imageAlt: string;
@@ -133,6 +141,26 @@ export interface OperatingConfig {
   };
 }
 
+/** Half / full tray catering line item from the client flyer */
+export interface CateringTrayItem {
+  id: string;
+  name: string;
+  description?: string;
+  halfTray: number;
+  fullTray: number;
+  categoryId: string;
+  popular?: boolean;
+  note?: string;
+}
+
+export interface CateringCategory {
+  id: string;
+  name: string;
+  description?: string;
+  sortOrder: number;
+}
+
+/** @deprecated Prefer CateringTrayItem — kept for gradual migration */
 export interface CateringPackage {
   id: string;
   name: string;

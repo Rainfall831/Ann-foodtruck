@@ -4,18 +4,23 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Catering",
-  "Book Ann's for weddings, birthdays, corporate, and private events. Placeholder packages with a mock inquiry form.",
+  "Caribbean Dreamz catering trays — half and full tray pricing for Jamaican classics, sides, and pasta. Call 631-452-3383.",
   "/catering",
 );
 
 export default async function CateringPage() {
   const repos = getRepositories();
-  const [packages, eventTypes] = await Promise.all([
-    repos.catering.getPackages(),
+  const [items, categories, eventTypes] = await Promise.all([
+    repos.catering.getTrayItems(),
+    repos.catering.getCategories(),
     repos.catering.getEventTypes(),
   ]);
 
   return (
-    <CateringPageContent packages={packages} eventTypes={eventTypes} />
+    <CateringPageContent
+      items={items}
+      categories={categories}
+      eventTypes={eventTypes}
+    />
   );
 }

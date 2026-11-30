@@ -1,4 +1,8 @@
-import type { CateringPackage, CateringEventType } from "@/types";
+import type {
+  CateringCategory,
+  CateringEventType,
+  CateringTrayItem,
+} from "@/types";
 
 export const cateringEventTypes: CateringEventType[] = [
   { id: "wedding", label: "Wedding" },
@@ -8,62 +12,228 @@ export const cateringEventTypes: CateringEventType[] = [
   { id: "other", label: "Other" },
 ];
 
-/** Placeholder packages — pricing is illustrative only. */
-export const cateringPackages: CateringPackage[] = [
+export const cateringCategories: CateringCategory[] = [
   {
-    id: "block-party",
-    name: "Block Party",
-    guestRange: "25–40 guests",
-    priceFrom: 850,
-    description:
-      "A focused menu of two handhelds, one side, and drinks service for intimate gatherings.",
-    includes: [
-      "2-hour service window",
-      "Two signature handhelds",
-      "One shareable side",
-      "Disposable serviceware",
-    ],
+    id: "trays",
+    name: "Catering Trays",
+    description: "Half tray and full tray pricing from the Caribbean Dreamz flyer.",
+    sortOrder: 1,
   },
   {
-    id: "street-feast",
-    name: "Street Feast",
-    guestRange: "40–80 guests",
-    priceFrom: 1600,
-    description:
-      "Our most-requested placeholder package for birthdays and office lunches.",
-    includes: [
-      "3-hour service window",
-      "Three handhelds + one bowl",
-      "Two sides",
-      "Staffed service window",
-      "Setup & breakdown",
-    ],
+    id: "sides",
+    name: "Sides & Pasta",
+    description: "Tray sides and Caribbean Dreamz pasta for your spread.",
+    sortOrder: 2,
+  },
+];
+
+/** Tray pricing from the Caribbean Dreamz menu flyer. */
+export const cateringTrayItems: CateringTrayItem[] = [
+  // —— Catering trays ——
+  {
+    id: "chicken-wings",
+    name: "Chicken Wings",
+    description: "BBQ, Jerk, or Fried.",
+    halfTray: 130,
+    fullTray: 260,
+    categoryId: "trays",
     popular: true,
   },
   {
-    id: "full-takeover",
-    name: "Full Takeover",
-    guestRange: "80–150 guests",
-    priceFrom: 3200,
+    id: "codfish-fritters",
+    name: "Codfish Fritters",
+    halfTray: 60,
+    fullTray: 120,
+    categoryId: "trays",
+  },
+  {
+    id: "coconut-shrimp",
+    name: "Coconut Shrimp",
+    halfTray: 140,
+    fullTray: 280,
+    categoryId: "trays",
+  },
+  {
+    id: "bbq-ribs",
+    name: "BBQ Ribs",
+    halfTray: 110,
+    fullTray: 220,
+    categoryId: "trays",
+  },
+  {
+    id: "ackee-saltfish",
+    name: "Ackee & Saltfish",
+    halfTray: 125,
+    fullTray: 250,
+    categoryId: "trays",
+  },
+  {
+    id: "salad-romaine",
+    name: "Salad / Romaine",
     description:
-      "Truck on-site for weddings and large private events. Custom menu planning included.",
-    includes: [
-      "Up to 4-hour service",
-      "Custom menu consult",
-      "Full truck presence",
-      "Dedicated event lead",
-      "Travel within metro area",
-    ],
+      "Tomato, cucumber, peppers, croutons. Dressings: Ranch, French, Vinaigrette.",
+    halfTray: 50,
+    fullTray: 100,
+    categoryId: "trays",
+  },
+  {
+    id: "catering-oxtail",
+    name: "Oxtail",
+    halfTray: 140,
+    fullTray: 280,
+    categoryId: "trays",
+    popular: true,
+  },
+  {
+    id: "curry-goat",
+    name: "Curry Goat",
+    halfTray: 130,
+    fullTray: 260,
+    categoryId: "trays",
+  },
+  {
+    id: "catering-curry-chicken",
+    name: "Curry Chicken",
+    halfTray: 70,
+    fullTray: 140,
+    categoryId: "trays",
+  },
+  {
+    id: "catering-jerk-chicken",
+    name: "Jerk Chicken",
+    halfTray: 80,
+    fullTray: 160,
+    categoryId: "trays",
+    popular: true,
+  },
+  {
+    id: "catering-southern-fried",
+    name: "Southern Fried Chicken",
+    halfTray: 70,
+    fullTray: 140,
+    categoryId: "trays",
+  },
+  {
+    id: "oven-bbq-chicken",
+    name: "Oven Baked BBQ Chicken",
+    halfTray: 70,
+    fullTray: 140,
+    categoryId: "trays",
+  },
+  {
+    id: "catering-jerk-salmon",
+    name: "Jerk Salmon",
+    halfTray: 120,
+    fullTray: 240,
+    categoryId: "trays",
+  },
+  {
+    id: "whiting",
+    name: "Whiting",
+    description: "Batter fried or broiled.",
+    halfTray: 80,
+    fullTray: 160,
+    categoryId: "trays",
+  },
+  {
+    id: "catering-snapper",
+    name: "Snapper",
+    halfTray: 140,
+    fullTray: 280,
+    categoryId: "trays",
+  },
+  {
+    id: "catering-curry-shrimp",
+    name: "Curry Shrimp",
+    halfTray: 130,
+    fullTray: 260,
+    categoryId: "trays",
+  },
+
+  // —— Sides & pasta ——
+  {
+    id: "candied-yams",
+    name: "Candied Yams",
+    halfTray: 70,
+    fullTray: 120,
+    categoryId: "sides",
+  },
+  {
+    id: "rice-and-peas",
+    name: "Rice & Peas",
+    halfTray: 50,
+    fullTray: 100,
+    categoryId: "sides",
+  },
+  {
+    id: "sweet-plantains",
+    name: "Sweet Plantains",
+    halfTray: 50,
+    fullTray: 100,
+    categoryId: "sides",
+  },
+  {
+    id: "garlic-mashed",
+    name: "Garlic Mashed Potatoes",
+    halfTray: 50,
+    fullTray: 100,
+    categoryId: "sides",
+  },
+  {
+    id: "collard-greens",
+    name: "Collard Greens",
+    halfTray: 50,
+    fullTray: 100,
+    categoryId: "sides",
+  },
+  {
+    id: "caribbean-dreamz-pasta",
+    name: "Caribbean Dreamz Pasta",
+    description: "Creamy Parmesan penne pasta.",
+    halfTray: 70,
+    fullTray: 140,
+    categoryId: "sides",
+    note:
+      "Options listed on flyer: Vegetables, Chicken, Shrimp, Oxtails, Salmon. Per-protein pricing was not printed — confirm when ordering.",
+  },
+  {
+    id: "cornbread",
+    name: "Cornbread",
+    halfTray: 40,
+    fullTray: 80,
+    categoryId: "sides",
+  },
+  {
+    id: "mixed-vegetables",
+    name: "Mixed Vegetables",
+    description: "Broccoli, cauliflower, carrots, peppers.",
+    halfTray: 50,
+    fullTray: 100,
+    categoryId: "sides",
+  },
+  {
+    id: "mac-and-cheese",
+    name: "Mac & Cheese",
+    halfTray: 60,
+    fullTray: 120,
+    categoryId: "sides",
+  },
+  {
+    id: "white-rice",
+    name: "White Rice",
+    halfTray: 35,
+    fullTray: 70,
+    categoryId: "sides",
   },
 ];
 
 export const cateringIntro = {
-  headline: "Bring Ann's to your people",
+  headline: "Bring Caribbean Dreamz to your people",
   subhead:
-    "Weddings, birthdays, corporate lunches, and private parties — placeholder packages ready to replace with real rates.",
+    "Half-tray and full-tray catering for weddings, birthdays, corporate lunches, and private parties. Call 631-452-3383 to lock in your menu.",
   highlights: [
-    "On-site truck or drop-off formats",
-    "Customizable menus for dietary needs",
-    "Metro NYC travel (placeholder radius)",
+    "Half tray & full tray pricing",
+    "Jamaican classics + sides & pasta",
+    "Travel radius TBD — confirm when booking",
   ],
 };

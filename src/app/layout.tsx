@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: siteSeo.ogImage,
         width: 1200,
         height: 630,
-        alt: `${branding.name} food truck`,
+        alt: `${branding.name} Jamaican Food`,
       },
     ],
   },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c1917",
+  themeColor: "#1a1410",
   width: "device-width",
   initialScale: 1,
 };

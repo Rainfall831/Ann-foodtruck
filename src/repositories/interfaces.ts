@@ -13,8 +13,9 @@
 import type {
   AboutContent,
   Branding,
+  CateringCategory,
   CateringEventType,
-  CateringPackage,
+  CateringTrayItem,
   ContactInfo,
   EventAppearance,
   GalleryImage,
@@ -48,7 +49,8 @@ export interface ScheduleRepository {
 }
 
 export interface CateringRepository {
-  getPackages(): Promise<CateringPackage[]>;
+  getTrayItems(): Promise<CateringTrayItem[]>;
+  getCategories(): Promise<CateringCategory[]>;
   getEventTypes(): Promise<CateringEventType[]>;
   /**
    * STUB — mock only. Future: insert into Supabase catering_inquiries.

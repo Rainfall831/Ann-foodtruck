@@ -4,7 +4,7 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Ann's food truck — mock form, phone, email, socials, and operating info.",
+  "Contact Caribbean Dreamz — call 631-452-3383. Email and social profiles TBD.",
   "/contact",
 );
 

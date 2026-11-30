@@ -4,7 +4,7 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "About",
-  "The Ann's story, mission, food philosophy, and team — placeholder brand content ready to personalize.",
+  "About Caribbean Dreamz Jamaican Food — mission and philosophy. Origin story and team details TBD.",
   "/about",
 );
 

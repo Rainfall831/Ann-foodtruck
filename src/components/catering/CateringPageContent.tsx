@@ -1,15 +1,21 @@
-import type { CateringEventType, CateringPackage } from "@/types";
+import type {
+  CateringCategory,
+  CateringEventType,
+  CateringTrayItem,
+} from "@/types";
 import { Section } from "@/components/ui/Section";
 import { Badge } from "@/components/ui/Badge";
 import { InquiryForm } from "@/components/catering/InquiryForm";
 import { cateringIntro } from "@/data";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, formatTrayPrice } from "@/lib/format";
 
 export function CateringPageContent({
-  packages,
+  items,
+  categories,
   eventTypes,
 }: {
-  packages: CateringPackage[];
+  items: CateringTrayItem[];
+  categories: CateringCategory[];
   eventTypes: CateringEventType[];
 }) {
   return (
@@ -32,53 +38,84 @@ export function CateringPageContent({
       </Section>
 
       <Section
-        eyebrow="Packages"
-        title="Placeholder pricing"
-        description="Illustrative packages only — replace with real rates before launch."
+        eyebrow="Tray pricing"
+        title="Half tray / Full tray"
+        description="Prices from the Caribbean Dreamz menu flyer. Call 631-452-3383 to order."
         className="bg-[var(--color-wash)]"
       >
-        <ul className="grid gap-6 lg:grid-cols-3">
-          {packages.map((pkg) => (
-            <li
-              key={pkg.id}
-              className="flex flex-col border border-[var(--color-line)] bg-[var(--color-paper)] p-6"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
-                  {pkg.name}
+        <div className="space-y-12">
+          {categories.map((category) => {
+            const categoryItems = items.filter(
+              (item) => item.categoryId === category.id,
+            );
+            if (!categoryItems.length) return null;
+            return (
+              <div key={category.id}>
+                <h3 className="font-[family-name:var(--font-display)] text-3xl tracking-tight">
+                  {category.name}
                 </h3>
-                {pkg.popular && <Badge tone="accent">Popular</Badge>}
-              </div>
-              <p className="mt-2 text-sm text-[var(--color-muted)]">
-                {pkg.guestRange}
-              </p>
-              <p className="mt-4 text-sm font-semibold text-[var(--color-accent)]">
-                From {formatPrice(pkg.priceFrom)}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                {pkg.description}
-              </p>
-              <ul className="mt-5 flex-1 space-y-2 text-sm text-[var(--color-ink)]">
-                {pkg.includes.map((line) => (
-                  <li key={line} className="flex gap-2">
-                    <span
-                      className="mt-2 size-1.5 shrink-0 bg-[var(--color-accent)]"
-                      aria-hidden
-                    />
-                    {line}
+                {category.description && (
+                  <p className="mt-2 text-sm text-[var(--color-muted)]">
+                    {category.description}
+                  </p>
+                )}
+                <ul className="mt-6 divide-y divide-[var(--color-line)] border border-[var(--color-line)] bg-[var(--color-paper)]">
+                  <li className="hidden grid-cols-[1fr_auto_auto] gap-4 px-4 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--color-muted)] sm:grid">
+                    <span>Item</span>
+                    <span className="w-24 text-right">Half</span>
+                    <span className="w-24 text-right">Full</span>
                   </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+                  {categoryItems.map((item) => (
+                    <li
+                      key={item.id}
+                      className="grid gap-2 px-4 py-4 sm:grid-cols-[1fr_auto_auto] sm:items-start sm:gap-4"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="font-[family-name:var(--font-display)] text-xl tracking-tight">
+                            {item.name}
+                          </p>
+                          {item.popular && (
+                            <Badge tone="accent">Popular</Badge>
+                          )}
+                        </div>
+                        {item.description && (
+                          <p className="mt-1 text-sm text-[var(--color-muted)]">
+                            {item.description}
+                          </p>
+                        )}
+                        {item.note && (
+                          <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
+                            {item.note}
+                          </p>
+                        )}
+                        <p className="mt-2 text-sm font-semibold text-[var(--color-accent)] sm:hidden">
+                          {formatTrayPrice(item.halfTray, item.fullTray)}
+                          <span className="ml-1 font-normal text-[var(--color-muted)]">
+                            half / full
+                          </span>
+                        </p>
+                      </div>
+                      <p className="hidden w-24 text-right text-sm font-semibold text-[var(--color-accent)] sm:block">
+                        {formatPrice(item.halfTray)}
+                      </p>
+                      <p className="hidden w-24 text-right text-sm font-semibold text-[var(--color-accent)] sm:block">
+                        {formatPrice(item.fullTray)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
       </Section>
 
       <Section
         id="inquiry"
         eyebrow="Inquire"
         title="Tell us about your event"
-        description="Client-side validation with mock success feedback. Ready to wire to Supabase later."
+        description="Client-side validation with mock success feedback. Ready to wire to Supabase later — or just call 631-452-3383."
       >
         <div className="max-w-xl">
           <InquiryForm eventTypes={eventTypes} />
