@@ -1,124 +1,89 @@
-import { Phone, Mail, Clock } from "lucide-react";
-import type { ContactInfo, OperatingConfig } from "@/types";
-import { Section } from "@/components/ui/Section";
-import { ContactForm } from "@/components/contact/ContactForm";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  XIcon,
-} from "@/components/ui/SocialIcons";
-import { dayLabel, formatHours, orderedWeek } from "@/lib/schedule";
+import Link from "next/link";
+import type { ContactInfo } from "@/types";
+import { MailtoForm } from "@/components/forms/MailtoForm";
+import { locations } from "@/data";
 
-export function ContactPageContent({
-  contact,
-  config,
-}: {
-  contact: ContactInfo;
-  config: OperatingConfig;
-}) {
-  const week = orderedWeek(config);
+export function ContactPageContent({ contact }: { contact: ContactInfo }) {
+  const office = locations.find((l) => l.id === "jamaica-linden") ?? locations[0];
 
   return (
-    <Section
-      eyebrow="Contact"
-      title="Say hello"
-      description="Reach the truck for general questions. Catering inquiries prefer the Catering form."
-    >
-      <div className="grid gap-12 lg:grid-cols-2">
-        <ContactForm />
+    <main id="main-content" className="inside wrap">
+      <h1>Let&apos;s talk!</h1>
+      <p className="intro">{contact.responseNote}</p>
+      <p>
+        <a className="button" href={contact.phoneHref}>
+          Call {contact.phone}
+        </a>{" "}
+        <a className="email" href={`mailto:${contact.email}`}>
+          {contact.email}
+        </a>
+      </p>
+      <Link href="/locations">Truck locations and directions</Link>
 
-        <div className="space-y-8">
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
-              Direct lines
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a
-                  href={contact.phoneHref}
-                  className="inline-flex items-center gap-2 text-[var(--color-ink)] transition hover:text-[var(--color-accent)]"
-                >
-                  <Phone className="size-4" aria-hidden />
-                  {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 text-[var(--color-ink)] transition hover:text-[var(--color-accent)]"
-                >
-                  <Mail className="size-4" aria-hidden />
-                  {contact.email}
-                </a>
-              </li>
-            </ul>
-            <p className="mt-3 text-sm text-[var(--color-muted)]">
-              {contact.responseNote}
+      <div className="tables contact-details">
+        <section>
+          <h2>Business Hours</h2>
+          <p>
+            <strong>Truck · Mon – Sat</strong>
+            <br />
+            8:00 AM – 6:00 PM (New York time)
+            <br />
+            Closed Sundays
+          </p>
+          <p>
+            <strong>Mailing office · Mon – Fri</strong>
+            <br />
+            9:00 AM – 6:00 PM
+            <br />
+            Sat – Sun Closed
+          </p>
+        </section>
+        <section>
+          <h2>Address</h2>
+          {office ? (
+            <p>
+              {brandingLine()}
+              <br />
+              {office.address}, {office.city}, {office.state} {office.zip}
             </p>
-          </div>
-
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
-              Social
-            </h2>
-            <div className="mt-4 flex gap-3">
-              <Social href={contact.social.instagram} label="Instagram">
-                <InstagramIcon className="size-5" />
-              </Social>
-              <Social href={contact.social.facebook} label="Facebook">
-                <FacebookIcon className="size-5" />
-              </Social>
-              <Social href={contact.social.twitter} label="X / Twitter">
-                <XIcon className="size-5" />
-              </Social>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
-              Operating rhythm
-            </h2>
-            <p className="mt-2 flex items-center gap-2 text-sm text-[var(--color-muted)]">
-              <Clock className="size-4" aria-hidden />
-              Schedule timezone: {config.timezone}
-            </p>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--color-muted)]">
-              {week.map((entry) => (
-                <li key={entry.id} className="flex justify-between gap-4 border-b border-[var(--color-line)] py-2">
-                  <span className="font-medium text-[var(--color-ink)]">
-                    {dayLabel(entry.day)}
-                  </span>
-                  <span>
-                    {entry.isOpen ? formatHours(entry.hours) : "Closed"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          ) : null}
+          <p>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <br />
+            <a href={contact.phoneHref}>{contact.phone}</a>
+          </p>
+        </section>
       </div>
-    </Section>
+
+      <section className="panel">
+        <h2>Contact Us</h2>
+        <p>
+          Preview your inquiry here. Call or email the truck to send your
+          request.
+        </p>
+        <MailtoForm kind="contact" submitLabel="Send Message">
+          <label>
+            Name
+            <input required autoComplete="name" name="Name" />
+          </label>
+          <label>
+            Email
+            <input required autoComplete="email" type="email" name="Email" />
+          </label>
+          <label>
+            Phone
+            <input autoComplete="tel" type="tel" name="Phone" />
+          </label>
+          <label className="full">
+            Message
+            <textarea required name="Message" rows={4} />
+          </label>
+        </MailtoForm>
+      </section>
+    </main>
   );
 }
 
-function Social({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="inline-flex size-11 items-center justify-center border border-[var(--color-line)] text-[var(--color-ink)] transition hover:border-[var(--color-ink)] hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)]"
-    >
-      {children}
-    </a>
-  );
+function brandingLine() {
+  return "Caribbean Dreamz LLC";
 }

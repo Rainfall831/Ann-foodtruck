@@ -1,68 +1,54 @@
-import type { MenuCategory, MenuItem } from "@/types";
-import { MenuCategoryNav } from "@/components/menu/MenuCategoryNav";
-import { MenuItemCard } from "@/components/menu/MenuItemCard";
-import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Section";
-import { contact } from "@/data";
+import type { MenuItem, SpecialtyPastaOption } from "@/types";
+import { contact, menuIntro } from "@/data";
+import { formatPriceRange } from "@/lib/format";
+
+function dishMeta(item: MenuItem): string {
+  const parts: string[] = [];
+  if (item.filterTags.includes("meat")) parts.push("Meat");
+  if (item.filterTags.includes("chicken")) parts.push("Chicken");
+  if (item.filterTags.includes("seafood")) parts.push("Seafood");
+  if (item.featured) parts.push("Featured");
+  return parts.join(" · ");
+}
+
+function hasDualPrice(item: MenuItem): boolean {
+  return item.priceMax != null && item.priceMax !== item.price;
+}
 
 export function MenuPageContent({
-  categories,
   items,
+  pasta,
 }: {
-  categories: MenuCategory[];
   items: MenuItem[];
+  pasta: SpecialtyPastaOption[];
 }) {
   return (
-    <>
-      <Section
-        eyebrow="The board"
-        title="Menu"
-        description="Placeholder pricing and descriptions — swap from src/data/menu.ts or a future dashboard."
-      >
-        <MenuCategoryNav categories={categories} />
-
-        <div className="mt-4 space-y-12">
-          {categories.map((category) => {
-            const categoryItems = items.filter(
-              (item) => item.categoryId === category.id,
-            );
-            if (!categoryItems.length) return null;
-            return (
-              <div key={category.id} id={category.id} className="scroll-mt-36">
-                <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight text-[var(--color-ink)]">
-                  {category.name}
-                </h2>
-                {category.description && (
-                  <p className="mt-2 text-[var(--color-muted)]">
-                    {category.description}
-                  </p>
-                )}
-                <div className="mt-2">
-                  {categoryItems.map((item) => (
-                    <MenuItemCard key={item.id} item={item} />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-12 border border-[var(--color-line)] bg-[var(--color-wash)] p-6 sm:p-8">
-          <h2 className="font-[family-name:var(--font-display)] text-3xl tracking-tight">
-            Ready to order?
-          </h2>
-          <p className="mt-2 max-w-xl text-[var(--color-muted)]">
-            Order Now goes to Contact for now. Point{" "}
-            <code className="text-sm">contact.orderUrl</code> at Toast, Square, or
-            your ordering vendor when ready.
-          </p>
-          <div className="mt-6">
-            <Button href={contact.orderUrl} variant="primary">
-              Order Now
-            </Button>
-          </div>
-        </div>
-      </Section>
-    </>
+    <main id="main-content" className="inside wrap">
+      <h1>The truck menu</h1>
+      <p className="intro">{menuIntro.subhead}</p>
+      <div className="menu-list">
+        {items.map((item) => (
+          <article className="dish" key={item.id}>
+            <div>
+              <h3>{item.name}</h3>
+              {item.description ? <p>{item.description}</p> : null}
+              {item.accompaniments ? <p>{item.accompaniments}</p> : null}
+              <small>{dishMeta(item)}</small>
+            </div>
+            <div className="dish-price">
+              <b>{formatPriceRange(item.price, item.priceMax)}</b>
+              {hasDualPrice(item) ? (
+                <small>Call to confirm portion options</small>
+              ) : null}
+            </div>
+          </article>
+        ))}
+      </div>
+      <section className="panel">
+        <h2>Creamy Parmesan Penne</h2>
+        <p>{pasta.map((option) => option.name).join(", ")}</p>
+        <a href={contact.phoneHref}>Call for pricing</a>
+      </section>
+    </main>
   );
 }

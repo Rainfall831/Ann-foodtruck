@@ -15,6 +15,7 @@ import type {
   Branding,
   CateringEventType,
   CateringPackage,
+  CateringTrayItem,
   ContactInfo,
   EventAppearance,
   GalleryImage,
@@ -23,6 +24,7 @@ import type {
   MenuItem,
   NavItem,
   OperatingConfig,
+  SpecialtyPastaOption,
   Testimonial,
 } from "@/types";
 
@@ -35,6 +37,7 @@ export interface MenuRepository {
   getCategories(): Promise<MenuCategory[]>;
   getItems(): Promise<MenuItem[]>;
   getFeaturedItems(): Promise<MenuItem[]>;
+  getSpecialtyPasta(): Promise<SpecialtyPastaOption[]>;
 }
 
 export interface LocationRepository {
@@ -49,6 +52,9 @@ export interface ScheduleRepository {
 
 export interface CateringRepository {
   getPackages(): Promise<CateringPackage[]>;
+  getTrayItems(): Promise<CateringTrayItem[]>;
+  getSides(): Promise<CateringTrayItem[]>;
+  getAllTrayItems(): Promise<CateringTrayItem[]>;
   getEventTypes(): Promise<CateringEventType[]>;
   /**
    * STUB — mock only. Future: insert into Supabase catering_inquiries.
@@ -62,9 +68,11 @@ export interface CateringInquiryInput {
   email: string;
   phone: string;
   eventDate: string;
-  location: string;
+  location?: string;
   guestCount: number;
   eventType: string;
+  preferredMenuItems?: string;
+  trayPreference?: string;
   details: string;
 }
 

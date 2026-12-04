@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { branding, contact, locations, siteSeo } from "@/data";
+import { branding, contact, locations, menuItems, siteSeo } from "@/data";
+import { formatPriceRange } from "@/lib/format";
 
 export function pageMetadata(
   title: string,
@@ -23,7 +24,7 @@ export function pageMetadata(
           url: siteSeo.ogImage,
           width: 1200,
           height: 630,
-          alt: `${branding.name} food truck`,
+          alt: `${branding.name}`,
         },
       ],
     },
@@ -38,6 +39,13 @@ export function pageMetadata(
 
 export function localBusinessJsonLd() {
   const primary = locations[0];
+  const sameAs = [
+    contact.social.instagram,
+    contact.social.facebook,
+    contact.social.twitter,
+    contact.social.tiktok,
+  ].filter((url) => Boolean(url && url.trim()));
+
   return {
     "@context": "https://schema.org",
     "@type": ["FoodEstablishment", "LocalBusiness"],
@@ -47,7 +55,7 @@ export function localBusinessJsonLd() {
     telephone: contact.phone,
     email: contact.email,
     description: branding.description,
-    servesCuisine: ["Street Food", "American", "Mexican-inspired"],
+    servesCuisine: ["Jamaican", "Caribbean"],
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
@@ -62,11 +70,38 @@ export function localBusinessJsonLd() {
       latitude: primary.geo.lat,
       longitude: primary.geo.lng,
     },
-    // PLACEHOLDER — replace with real sameAs / social profiles
-    sameAs: [
-      contact.social.instagram,
-      contact.social.facebook,
-      contact.social.twitter,
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+/** Menu / MenuItem JSON-LD from official main dishes only */
+export function menuJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    name: `${branding.name} Main Menu`,
+    hasMenuSection: [
+      {
+        "@type": "MenuSection",
+        name: "Main Dishes",
+        hasMenuItem: menuItems.map((item) => ({
+          "@type": "MenuItem",
+          name: item.name,
+          description: item.accompaniments
+            ? `${item.description}. Served with ${item.accompaniments}.`
+            : item.description,
+          offers: {
+            "@type": "Offer",
+            price: String(item.price),
+            priceCurrency: "USD",
+            ...(item.priceMax != null
+              ? {
+                  description: formatPriceRange(item.price, item.priceMax),
+                }
+              : {}),
+          },
+        })),
+      },
     ],
   };
 }

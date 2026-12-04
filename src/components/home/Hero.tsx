@@ -1,43 +1,48 @@
-import Image from "next/image";
-import { Button } from "@/components/ui/Button";
-import { branding } from "@/data";
-
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&w=1800&q=80";
+import Link from "next/link";
+import { contact } from "@/data";
 
 export function Hero() {
   return (
-    <section className="relative isolate min-h-[88vh] overflow-hidden bg-[var(--color-ink)] text-[var(--color-paper)]">
-      <Image
-        src={HERO_IMAGE}
-        alt="Food truck serving street food at dusk"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover opacity-70"
-      />
-      <div
-        className="absolute inset-0 bg-[linear-gradient(120deg,rgba(28,25,23,0.88)_0%,rgba(28,25,23,0.45)_55%,rgba(28,25,23,0.25)_100%)]"
-        aria-hidden
-      />
-
-      <div className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6 sm:pb-20 lg:px-8">
-        <p className="animate-fade-up mb-4 font-[family-name:var(--font-display)] text-5xl tracking-tight text-white sm:text-7xl md:text-8xl">
-          {branding.logoText}
-        </p>
-        <h1 className="animate-fade-up-delay max-w-xl font-[family-name:var(--font-display)] text-3xl leading-[0.95] tracking-tight text-white sm:text-4xl md:text-5xl">
-          {branding.tagline}
+    <section className="hero">
+      <div className="coastal-motion" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="hero-inner">
+        <div className="flagline">
+          <i aria-hidden="true" />
+          <svg
+            className="jamaican-flag"
+            viewBox="0 0 60 30"
+            width="28"
+            height="14"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path fill="#007A3D" d="M0 0h60v30H0z" />
+            <path fill="#111111" d="M0 0l30 15L0 30zm60 0L30 15l30 15z" />
+            <path
+              fill="#FFCC00"
+              d="M0 0l5 0 25 12.5L55 0h5v3.2L34.5 15 60 26.8V30h-5L30 17.5 5 30H0v-3.2L25.5 15 0 3.2z"
+            />
+          </svg>
+          JAMAICAN FOOD TRUCK
+          <i aria-hidden="true" />
+        </div>
+        <h1 className="hero-title">
+          <span className="hero-title-caribbean">Caribbean</span>
+          <span className="hero-title-dreamz">Dreamz</span>
         </h1>
-        <p className="animate-fade-up-delay-2 mt-5 max-w-md text-base text-stone-200 sm:text-lg">
-          Fire-kissed plates, rotating curb stops, and catering that shows up hungry.
-        </p>
-        <div className="animate-fade-up-delay-2 mt-8 flex flex-wrap gap-3">
-          <Button href="/menu" variant="primary">
+        <h2>We Cater for All Occasions</h2>
+        <p>Jerk chicken, curry goat, oxtail, and more.</p>
+        <div className="hero-actions">
+          <a className="button hero-call" href={contact.phoneHref}>
+            <span aria-hidden="true">☎</span> {contact.phone}
+          </a>
+          <Link className="button hero-menu" href="/menu">
             View Menu
-          </Button>
-          <Button href="/locations" variant="invert">
-            Find Us
-          </Button>
+          </Link>
         </div>
       </div>
     </section>

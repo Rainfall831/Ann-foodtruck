@@ -7,7 +7,7 @@ export function resolveSiteUrl(): string {
     process.env.NEXT_PUBLIC_SITE_URL,
     process.env.URL,
     process.env.DEPLOY_PRIME_URL,
-    "https://ann-foodtruck.netlify.app",
+    "https://caribbeandreamzllc.com",
   ];
 
   for (const raw of candidates) {
@@ -22,5 +22,5 @@ export function resolveSiteUrl(): string {
     }
   }
 
-  return "https://ann-foodtruck.netlify.app";
+  return "https://caribbeandreamzllc.com";
 }

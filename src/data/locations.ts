@@ -2,95 +2,48 @@ import type { LocationStop, EventAppearance } from "@/types";
 
 export const locations: LocationStop[] = [
   {
-    id: "riverfront-plaza",
-    name: "Riverfront Plaza",
-    address: "120 Harbor Way",
+    id: "jamaica-linden",
+    name: "Caribbean Dreamz LLC — Office",
+    address: "190-19 Linden Boulevard",
+    city: "Jamaica",
+    state: "NY",
+    zip: "11412",
+    neighborhood: "Jamaica",
+    notes:
+      "Business mailing address for Caribbean Dreamz LLC. Office hours Mon–Fri 9:00 AM–6:00 PM; closed Sat–Sun.",
+    geo: { lat: 40.6935, lng: -73.769 },
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=190-19+Linden+Boulevard+Jamaica+NY+11412",
+  },
+  {
+    id: "kings-county-hospital",
+    name: "Kings County Hospital",
+    address: "451 Clarkson Ave",
     city: "Brooklyn",
     state: "NY",
-    zip: "11201",
-    neighborhood: "DUMBO",
-    notes: "Near the ferry landing. Look for the orange awning.",
-    geo: { lat: 40.7033, lng: -73.9881 },
+    zip: "11203",
+    neighborhood: "East Flatbush",
+    notes: "Weekday truck stop — Monday through Friday, 8:00 AM–6:00 PM.",
+    geo: { lat: 40.6565, lng: -73.9442 },
     directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=120+Harbor+Way+Brooklyn+NY",
+      "https://www.google.com/maps/search/?api=1&query=451+Clarkson+Ave+Brooklyn+NY",
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1272.6083023620051!2d-73.94558318768442!3d40.65656602495697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25cfc54df183b%3A0xd13d96d4f3f8cf8a!2sNYC%20Health%20%2B%20Hospitals%2FKings%20County!5e0!3m2!1sen!2sus!4v1796235285288!5m2!1sen!2sus",
   },
   {
-    id: "midtown-lunch-lot",
-    name: "Midtown Lunch Lot",
-    address: "450 W 38th St",
-    city: "New York",
-    state: "NY",
-    zip: "10018",
-    neighborhood: "Hell's Kitchen",
-    notes: "Weekday lunch service only. Placeholder lot.",
-    geo: { lat: 40.7565, lng: -73.995 },
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=450+W+38th+St+New+York+NY",
-  },
-  {
-    id: "prospect-park-west",
-    name: "Prospect Park West",
-    address: "95 Prospect Park W",
+    id: "nostrand-herkimer",
+    name: "Nostrand Ave & Herkimer St",
+    address: "Intersection of Nostrand Ave & Herkimer St",
     city: "Brooklyn",
     state: "NY",
-    zip: "11215",
-    neighborhood: "Park Slope",
-    notes: "Weekend brunch stretch along the park.",
-    geo: { lat: 40.666, lng: -73.975 },
+    zip: "11233",
+    neighborhood: "Bedford-Stuyvesant",
+    notes: "Saturday truck stop — 8:00 AM–6:00 PM.",
+    geo: { lat: 40.6782, lng: -73.9498 },
     directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=95+Prospect+Park+W+Brooklyn+NY",
-  },
-  {
-    id: "astoria-market",
-    name: "Astoria Night Market",
-    address: "31-00 47th Ave",
-    city: "Queens",
-    state: "NY",
-    zip: "11101",
-    neighborhood: "Long Island City",
-    notes: "Evening market row — placeholder stop.",
-    geo: { lat: 40.742, lng: -73.935 },
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=31-00+47th+Ave+Queens+NY",
+      "https://www.google.com/maps/search/?api=1&query=Nostrand+Ave+and+Herkimer+St+Brooklyn+NY",
   },
 ];
 
-/** Festivals and special events — all placeholder dates. */
-export const events: EventAppearance[] = [
-  {
-    id: "brooklyn-bite-fest",
-    name: "Brooklyn Bite Fest",
-    date: "2026-04-12",
-    locationName: "Industry City Yard",
-    address: "220 36th St, Brooklyn, NY",
-    hours: { open: "11:00", close: "20:00" },
-    description:
-      "Sample festival booking — swap with confirmed appearances from the client calendar.",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Industry+City+Brooklyn",
-  },
-  {
-    id: "queens-night-market",
-    name: "Queens Night Market Guest Spot",
-    date: "2026-05-03",
-    locationName: "Flushing Meadows Corona Park",
-    address: "Flushing Meadows Corona Park, Queens, NY",
-    hours: { open: "17:00", close: "23:00" },
-    description:
-      "Placeholder evening market appearance for schedule demos.",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Queens+Night+Market",
-  },
-  {
-    id: "corporate-campus-day",
-    name: "Tech Campus Lunch Takeover",
-    date: "2026-05-21",
-    locationName: "Private campus — invite only",
-    address: "Details shared with registered guests",
-    hours: { open: "11:30", close: "14:30" },
-    description:
-      "Example private booking slot. Not a public stop.",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=New+York+NY",
-  },
-];
+/** Special appearances — add confirmed bookings as they come in. */
+export const events: EventAppearance[] = [];

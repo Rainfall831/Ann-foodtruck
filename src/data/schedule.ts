@@ -1,70 +1,70 @@
 import type { OperatingConfig } from "@/types";
 
 /**
- * Weekly operating schedule in America/New_York.
- * Replace hours/locations without touching UI components.
+ * Mon–Fri: Kings County Hospital, 451 Clarkson Ave, Brooklyn — 8:00 AM–6:00 PM
+ * Saturday: Nostrand Ave & Herkimer St — 8:00 AM–6:00 PM
+ * Sunday: Closed
  */
 export const operatingConfig: OperatingConfig = {
   timezone: "America/New_York",
-  defaultLocationId: "riverfront-plaza",
+  defaultLocationId: "kings-county-hospital",
   weeklySchedule: [
     {
       id: "mon",
       day: "monday",
-      locationId: "midtown-lunch-lot",
-      hours: { open: "11:00", close: "15:00" },
+      locationId: "kings-county-hospital",
+      hours: { open: "08:00", close: "18:00" },
       isOpen: true,
-      label: "Lunch rush",
+      label: "Kings County Hospital",
     },
     {
       id: "tue",
       day: "tuesday",
-      locationId: "midtown-lunch-lot",
-      hours: { open: "11:00", close: "15:00" },
+      locationId: "kings-county-hospital",
+      hours: { open: "08:00", close: "18:00" },
       isOpen: true,
-      label: "Lunch rush",
+      label: "Kings County Hospital",
     },
     {
       id: "wed",
       day: "wednesday",
-      locationId: "midtown-lunch-lot",
-      hours: { open: "11:00", close: "15:00" },
+      locationId: "kings-county-hospital",
+      hours: { open: "08:00", close: "18:00" },
       isOpen: true,
-      label: "Lunch rush",
+      label: "Kings County Hospital",
     },
     {
       id: "thu",
       day: "thursday",
-      locationId: "astoria-market",
-      hours: { open: "16:00", close: "21:00" },
+      locationId: "kings-county-hospital",
+      hours: { open: "08:00", close: "18:00" },
       isOpen: true,
-      label: "Evening market",
+      label: "Kings County Hospital",
     },
     {
       id: "fri",
       day: "friday",
-      locationId: "riverfront-plaza",
-      hours: { open: "11:00", close: "20:00" },
+      locationId: "kings-county-hospital",
+      hours: { open: "08:00", close: "18:00" },
       isOpen: true,
-      label: "Riverfront all day",
+      label: "Kings County Hospital",
     },
     {
       id: "sat",
       day: "saturday",
-      locationId: "prospect-park-west",
-      hours: { open: "10:00", close: "18:00" },
+      locationId: "nostrand-herkimer",
+      hours: { open: "08:00", close: "18:00" },
       isOpen: true,
-      label: "Park brunch & lunch",
+      label: "Nostrand & Herkimer",
     },
     {
       id: "sun",
       day: "sunday",
-      locationId: "prospect-park-west",
-      hours: { open: "10:00", close: "16:00" },
-      isOpen: true,
-      label: "Sunday park service",
+      locationId: "jamaica-linden",
+      hours: { open: "08:00", close: "18:00" },
+      isOpen: false,
+      label: "Closed",
     },
   ],
-  // Optional banner override for weather / private events — leave undefined for schedule-driven status
   announcementOverride: undefined,
 };

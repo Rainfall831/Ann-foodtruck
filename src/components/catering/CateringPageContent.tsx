@@ -1,89 +1,117 @@
-import type { CateringEventType, CateringPackage } from "@/types";
-import { Section } from "@/components/ui/Section";
-import { Badge } from "@/components/ui/Badge";
-import { InquiryForm } from "@/components/catering/InquiryForm";
-import { cateringIntro } from "@/data";
+import type { CateringEventType, CateringTrayItem } from "@/types";
+import { MailtoForm } from "@/components/forms/MailtoForm";
+import {
+  cateringTrayCategoryLabels,
+  cateringTrayCategoryOrder,
+  contact,
+} from "@/data";
 import { formatPrice } from "@/lib/format";
 
+function formatPrepOptions(options: string[]): string {
+  const opts = options.map((o) => o.toLowerCase());
+  if (opts.length === 1) return opts[0];
+  if (opts.length === 2) return `${opts[0]} or ${opts[1]}`;
+  return `${opts.slice(0, -1).join(", ")}, or ${opts.at(-1)}`;
+}
+
+function trayLabel(item: CateringTrayItem): string {
+  if (!item.prepOptions?.length) return item.name;
+  const opts = formatPrepOptions(item.prepOptions);
+  if (item.name.toLowerCase().includes("wing")) return `Wings (${opts})`;
+  if (item.name.toLowerCase().includes("romaine")) return `Romaine (${opts})`;
+  if (item.name.toLowerCase().includes("whiting")) return `Whiting (${opts})`;
+  return `${item.name} (${opts})`;
+}
+
 export function CateringPageContent({
-  packages,
+  trays,
+  sides,
   eventTypes,
 }: {
-  packages: CateringPackage[];
+  trays: CateringTrayItem[];
+  sides: CateringTrayItem[];
   eventTypes: CateringEventType[];
 }) {
   return (
-    <>
-      <Section
-        eyebrow="Catering"
-        title={cateringIntro.headline}
-        description={cateringIntro.subhead}
-      >
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {cateringIntro.highlights.map((h) => (
-            <li
-              key={h}
-              className="border border-[var(--color-line)] bg-[var(--color-wash)] px-4 py-5 text-sm text-[var(--color-ink)]"
-            >
-              {h}
-            </li>
-          ))}
-        </ul>
-      </Section>
+    <main id="main-content" className="inside wrap">
+      <h1>We Cater for All Occasions</h1>
+      <p className="intro">
+        Build your spread with half and full trays. Call to order or prepare a
+        catering inquiry.
+      </p>
+      <a className="button" href={contact.phoneHref}>
+        Call {contact.phone}
+      </a>
+      <div className="tables">
+        {cateringTrayCategoryOrder.map((categoryId) => {
+          const items =
+            categoryId === "sides"
+              ? sides
+              : trays.filter((t) => t.category === categoryId);
+          if (!items.length) return null;
 
-      <Section
-        eyebrow="Packages"
-        title="Placeholder pricing"
-        description="Illustrative packages only — replace with real rates before launch."
-        className="bg-[var(--color-wash)]"
-      >
-        <ul className="grid gap-6 lg:grid-cols-3">
-          {packages.map((pkg) => (
-            <li
-              key={pkg.id}
-              className="flex flex-col border border-[var(--color-line)] bg-[var(--color-paper)] p-6"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-[family-name:var(--font-display)] text-2xl tracking-tight">
-                  {pkg.name}
-                </h3>
-                {pkg.popular && <Badge tone="accent">Popular</Badge>}
-              </div>
-              <p className="mt-2 text-sm text-[var(--color-muted)]">
-                {pkg.guestRange}
-              </p>
-              <p className="mt-4 text-sm font-semibold text-[var(--color-accent)]">
-                From {formatPrice(pkg.priceFrom)}
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-                {pkg.description}
-              </p>
-              <ul className="mt-5 flex-1 space-y-2 text-sm text-[var(--color-ink)]">
-                {pkg.includes.map((line) => (
-                  <li key={line} className="flex gap-2">
-                    <span
-                      className="mt-2 size-1.5 shrink-0 bg-[var(--color-accent)]"
-                      aria-hidden
-                    />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        id="inquiry"
-        eyebrow="Inquire"
-        title="Tell us about your event"
-        description="Client-side validation with mock success feedback. Ready to wire to Supabase later."
-      >
-        <div className="max-w-xl">
-          <InquiryForm eventTypes={eventTypes} />
-        </div>
-      </Section>
-    </>
+          return (
+            <div className="table-scroll" key={categoryId}>
+              <table>
+                <caption>{cateringTrayCategoryLabels[categoryId]}</caption>
+                <thead>
+                  <tr>
+                    <th>Tray</th>
+                    <th>Half tray</th>
+                    <th>Full tray</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((item) => (
+                    <tr key={item.id}>
+                      <th scope="row">{trayLabel(item)}</th>
+                      <td>{formatPrice(item.halfTray)}</td>
+                      <td>{formatPrice(item.fullTray)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        })}
+      </div>
+      <section className="panel">
+        <h2>Catering inquiry</h2>
+        <p>Prepare an email draft, then send it from your email app.</p>
+        <MailtoForm kind="catering" submitLabel="Prepare email draft">
+          <label>
+            Your name
+            <input required autoComplete="name" name="Name" />
+          </label>
+          <label>
+            Email
+            <input required autoComplete="email" type="email" name="Email" />
+          </label>
+          <label>
+            Event type
+            <select name="Event type" required defaultValue="">
+              <option value="">Select an event</option>
+              {eventTypes.map((type) => (
+                <option key={type.id} value={type.label}>
+                  {type.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Event date
+            <input required type="date" name="Date" />
+          </label>
+          <label>
+            Guest count
+            <input required type="number" min={1} name="Guests" />
+          </label>
+          <label className="full">
+            Message
+            <textarea required name="Message" rows={4} />
+          </label>
+        </MailtoForm>
+      </section>
+    </main>
   );
 }

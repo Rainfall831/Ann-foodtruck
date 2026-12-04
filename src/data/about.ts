@@ -2,62 +2,36 @@ import type { AboutContent } from "@/types";
 
 export const aboutContent: AboutContent = {
   story: [
-    "Ann's started as a weekend experiment: one skillet, one corner lot, and a stubborn belief that curb-side food could feel special.",
-    "This placeholder story is ready to swap for the real origin — hometown roots, the first truck, the recipes that stuck.",
-    "Today the truck rolls through the city with a short, loud menu and a habit of showing up where people already gather.",
+    "At Caribbean Dreamz, we’re passionate about bringing the vibrant and diverse flavors of the Caribbean right to the streets of NYC. Our mobile food truck serves up authentic island cuisine with a modern twist, featuring mouthwatering dishes like jerk chicken, curry goat, oxtail, and tacos, all paired with refreshing tropical beverages. Strategically parked in bustling neighborhoods, we’re here to satisfy your cravings and transport your taste buds to the islands, one delicious bite at a time.",
+    "Find us weekdays at Kings County Hospital and Saturdays at Nostrand & Herkimer. The truck menu features jerk chicken, curry goat, oxtail, and Creamy Parmesan Penne — and for larger gatherings we offer half and full catering trays.",
   ],
   mission:
-    "Serve honest, fire-kissed food with zero pretense — fast enough for the lunch line, memorable enough for the next stop.",
+    "Bring the vibrant and diverse flavors of the Caribbean to the streets of NYC — one delicious bite at a time.",
   philosophy: [
-    "Short menus beat long ones. We cook what we can nail.",
-    "Seasonal specials keep the line curious.",
-    "Hospitality happens at the window — eye contact, heat lamps, and a thank-you that lands.",
+    "Authentic island cuisine with a modern twist — jerk, curry, oxtail, tacos, and refreshing tropical beverages.",
+    "Strategically parked in high-foot traffic neighborhoods so island flavor is where you need it.",
+    "We cater for all occasions — half trays, full trays, and menus built for your guest list.",
   ],
+  welcome:
+    "At Caribbean Dreamz, we’re all about bringing the vibrant, mouthwatering flavors of the Caribbean right to the streets of NYC. Our mobile food truck serves up authentic island cuisine with a modern twist, featuring beloved dishes like jerk chicken, curry goat, oxtail, and tacos, all paired with refreshing tropical beverages. Whether you’re on your lunch break or enjoying a day out, we’re strategically located in high-foot traffic neighborhoods to satisfy your cravings. Come join us for a taste of the islands!",
   team: [
     {
-      id: "ann",
-      name: "Ann Reyes",
-      role: "Founder & pit lead",
-      bio: "Placeholder bio for Ann — flavor obsessive, early riser, forever tweaking the rub.",
-      imageSrc:
-        "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80",
-      imageAlt: "Portrait placeholder of a chef in a kitchen",
-    },
-    {
-      id: "marcus",
-      name: "Marcus Lee",
-      role: "Service lead",
-      bio: "Placeholder bio — keeps the window moving and the playlist honest.",
-      imageSrc:
-        "https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=800&q=80",
-      imageAlt: "Portrait placeholder of a hospitality team member",
-    },
-    {
-      id: "priya",
-      name: "Priya Shah",
-      role: "Prep & pastry",
-      bio: "Placeholder bio — pickles, sauces, and the dessert that disappears first.",
-      imageSrc:
-        "https://images.unsplash.com/photo-1659353220584-4cfa6d1be9c3?auto=format&fit=crop&w=800&q=80",
-      imageAlt: "Portrait placeholder of a culinary team member",
+      id: "andrew",
+      name: "Andrew",
+      role: "Head Chef",
+      bio: "Head Chef Andrew leads the Caribbean Dreamz kitchen — Jamaican soul food with bold seasoning, honest portions, and catering built for every occasion.",
+      imageSrc: "/images/chef-andrew-framed.webp",
+      imageAlt: "Head Chef Andrew in a silver frame",
     },
   ],
   kitchenPhotos: [
     {
-      id: "about-truck",
-      src: "https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&w=1200&q=80",
-      alt: "Ann's-style food truck exterior at golden hour",
-      category: "truck",
-      width: 1200,
-      height: 800,
-    },
-    {
-      id: "about-kitchen",
-      src: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80",
-      alt: "Busy prep line inside a compact kitchen",
+      id: "about-chef",
+      src: "/images/chef-andrew-framed.webp",
+      alt: "Head Chef Andrew in a silver frame",
       category: "prep",
-      width: 1200,
-      height: 800,
+      width: 900,
+      height: 1200,
     },
   ],
 };

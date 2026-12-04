@@ -1,8 +1,11 @@
 import {
   aboutContent,
+  allCateringTrayItems,
   branding,
   cateringEventTypes,
   cateringPackages,
+  cateringSides,
+  cateringTrayItems,
   contact,
   events,
   galleryImages,
@@ -11,6 +14,7 @@ import {
   menuItems,
   navigation,
   operatingConfig,
+  specialtyPasta,
   testimonials,
 } from "@/data";
 import type {
@@ -43,6 +47,9 @@ const menuRepo: MenuRepository = {
   async getFeaturedItems() {
     return menuItems.filter((i) => i.featured && !i.soldOut);
   },
+  async getSpecialtyPasta() {
+    return specialtyPasta;
+  },
 };
 
 const locationRepo: LocationRepository = {
@@ -66,6 +73,15 @@ const scheduleRepo: ScheduleRepository = {
 const cateringRepo: CateringRepository = {
   async getPackages() {
     return cateringPackages;
+  },
+  async getTrayItems() {
+    return cateringTrayItems;
+  },
+  async getSides() {
+    return cateringSides;
+  },
+  async getAllTrayItems() {
+    return allCateringTrayItems;
   },
   async getEventTypes() {
     return cateringEventTypes;

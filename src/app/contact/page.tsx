@@ -4,16 +4,11 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Ann's food truck — mock form, phone, email, socials, and operating info.",
+  "Call or email for orders and catering. Weekdays at Kings County Hospital and Saturdays at Nostrand & Herkimer, 8:00 AM–6:00 PM.",
   "/contact",
 );
 
 export default async function ContactPage() {
-  const repos = getRepositories();
-  const [contact, config] = await Promise.all([
-    repos.content.getContact(),
-    repos.schedule.getOperatingConfig(),
-  ]);
-
-  return <ContactPageContent contact={contact} config={config} />;
+  const contact = await getRepositories().content.getContact();
+  return <ContactPageContent contact={contact} />;
 }

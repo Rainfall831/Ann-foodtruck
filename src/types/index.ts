@@ -1,4 +1,4 @@
-/** Shared domain types for Ann's Food Truck.
+/** Shared domain types for Caribbean Dreamz.
  * Designed so a future Supabase-backed repository can return the same shapes.
  */
 
@@ -18,6 +18,8 @@ export type DayOfWeek =
   | "friday"
   | "saturday"
   | "sunday";
+
+export type MenuFilterTag = "chicken" | "meat" | "seafood";
 
 export interface Branding {
   name: string;
@@ -57,10 +59,18 @@ export interface MenuItem {
   id: string;
   name: string;
   description: string;
+  /** Base / lower price */
   price: number;
+  /** Optional upper price when the board lists a dual price */
+  priceMax?: number;
   categoryId: string;
-  imageSrc: string;
-  imageAlt: string;
+  /** Protein filter tags for All / Chicken / Meat / Seafood */
+  filterTags: MenuFilterTag[];
+  /** Side / starch accompaniments shown under the dish name */
+  accompaniments?: string;
+  /** Optional — omit for text-first cards */
+  imageSrc?: string;
+  imageAlt?: string;
   dietary: DietaryLabel[];
   featured?: boolean;
   seasonal?: boolean;
@@ -72,6 +82,12 @@ export interface MenuCategory {
   name: string;
   description?: string;
   sortOrder: number;
+}
+
+export interface SpecialtyPastaOption {
+  id: string;
+  name: string;
+  pricingLabel: "Contact for Pricing";
 }
 
 export interface GeoPoint {
@@ -91,6 +107,8 @@ export interface LocationStop {
   geo: GeoPoint;
   /** Google Maps / Apple Maps directions URL */
   directionsUrl: string;
+  /** Optional Google Maps embed src for on-page iframe */
+  mapEmbedUrl?: string;
 }
 
 export interface TimeRange {
@@ -143,6 +161,25 @@ export interface CateringPackage {
   popular?: boolean;
 }
 
+export type CateringTrayCategory =
+  | "chicken"
+  | "meat"
+  | "seafood"
+  | "appetizers"
+  | "salads"
+  | "sides";
+
+export interface CateringTrayItem {
+  id: string;
+  name: string;
+  description?: string;
+  halfTray: number;
+  fullTray: number;
+  category: CateringTrayCategory;
+  /** Prep / dressing options shown under the item */
+  prepOptions?: string[];
+}
+
 export interface CateringEventType {
   id: string;
   label: string;
@@ -161,6 +198,8 @@ export interface GalleryImage {
   id: string;
   src: string;
   alt: string;
+  /** Short dish title shown under gallery tiles */
+  caption?: string;
   category: "food" | "truck" | "prep" | "events";
   width: number;
   height: number;
@@ -176,6 +215,8 @@ export interface TeamMember {
 }
 
 export interface AboutContent {
+  /** Homepage welcome copy from caribbeandreamzllc.com */
+  welcome: string;
   story: string[];
   mission: string;
   philosophy: string[];

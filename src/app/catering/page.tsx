@@ -4,18 +4,19 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Catering",
-  "Book Ann's for weddings, birthdays, corporate, and private events. Placeholder packages with a mock inquiry form.",
+  "Build your spread with half and full trays. Call to order or prepare a catering inquiry.",
   "/catering",
 );
 
 export default async function CateringPage() {
   const repos = getRepositories();
-  const [packages, eventTypes] = await Promise.all([
-    repos.catering.getPackages(),
+  const [trays, sides, eventTypes] = await Promise.all([
+    repos.catering.getTrayItems(),
+    repos.catering.getSides(),
     repos.catering.getEventTypes(),
   ]);
 
   return (
-    <CateringPageContent packages={packages} eventTypes={eventTypes} />
+    <CateringPageContent trays={trays} sides={sides} eventTypes={eventTypes} />
   );
 }

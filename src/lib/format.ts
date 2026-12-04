@@ -6,6 +6,13 @@ export function formatPrice(amount: number): string {
   }).format(amount);
 }
 
+export function formatPriceRange(price: number, priceMax?: number): string {
+  if (priceMax != null && priceMax !== price) {
+    return `${formatPrice(price)} / ${formatPrice(priceMax)}`;
+  }
+  return formatPrice(price);
+}
+
 export function formatDateLong(isoDate: string): string {
   const [y, m, d] = isoDate.split("-").map(Number);
   const date = new Date(Date.UTC(y, m - 1, d));

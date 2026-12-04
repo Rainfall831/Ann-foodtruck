@@ -1,117 +1,78 @@
 import Link from "next/link";
 import type { Branding, ContactInfo, NavItem } from "@/types";
-import { Container } from "@/components/ui/Container";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  XIcon,
-} from "@/components/ui/SocialIcons";
+import { locations } from "@/data";
 
 export function Footer({
   branding,
-  navigation,
   contact,
+  navigation,
 }: {
   branding: Branding;
+  contact?: ContactInfo;
   navigation: NavItem[];
-  contact: ContactInfo;
 }) {
+  const office = locations.find((l) => l.id === "jamaica-linden") ?? locations[0];
+  const address = office
+    ? `${office.address}, ${office.city}, ${office.state} ${office.zip}`
+    : "";
+  const mapsUrl =
+    office?.directionsUrl ??
+    (address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+      : undefined);
+
   return (
-    <footer className="mt-auto border-t border-[var(--color-line)] bg-[var(--color-ink)] text-[var(--color-paper)]">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-2">
-          <p className="font-[family-name:var(--font-display)] text-4xl tracking-tight">
-            {branding.logoText}
-          </p>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-300">
-            {branding.tagline}
-          </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-400">
-            {branding.description}
-          </p>
+    <footer className="site-footer">
+      <div className="site-footer-inner wrap">
+        <div className="site-footer-brand">
+          <Link
+            className="site-footer-brand-link"
+            href="/"
+            aria-label={`${branding.name} home`}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="site-footer-logo"
+              src={branding.logoSrc ?? "/images/logo.webp"}
+              width={48}
+              height={48}
+              alt=""
+            />
+            <span className="site-footer-brand-text">
+              <strong>{branding.legalName}</strong>
+              <span>{branding.tagline}</span>
+            </span>
+          </Link>
         </div>
 
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
-            Explore
-          </p>
-          <ul className="mt-4 space-y-2">
+        <nav className="site-footer-nav" aria-label="Footer">
+          <h2 className="site-footer-heading">Quick Links</h2>
+          <div className="site-footer-links">
             {navigation.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm text-stone-200 transition hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              </li>
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
             ))}
-          </ul>
-        </div>
+          </div>
+        </nav>
 
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
-            Contact
-          </p>
-          <ul className="mt-4 space-y-2 text-sm text-stone-200">
-            <li>
-              <a href={contact.phoneHref} className="transition hover:text-white">
-                {contact.phone}
+        <div className="site-footer-contact">
+          <h2 className="site-footer-heading">Contact</h2>
+          <div className="site-footer-contact-list">
+            {contact ? (
+              <>
+                <a href={contact.phoneHref}>{contact.phone}</a>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </>
+            ) : null}
+            {address && mapsUrl ? (
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                {address}
               </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${contact.email}`}
-                className="transition hover:text-white"
-              >
-                {contact.email}
-              </a>
-            </li>
-          </ul>
-          <div className="mt-5 flex gap-3">
-            <SocialLink href={contact.social.instagram} label="Instagram">
-              <InstagramIcon className="size-5" />
-            </SocialLink>
-            <SocialLink href={contact.social.facebook} label="Facebook">
-              <FacebookIcon className="size-5" />
-            </SocialLink>
-            <SocialLink href={contact.social.twitter} label="X / Twitter">
-              <XIcon className="size-5" />
-            </SocialLink>
+            ) : null}
           </div>
         </div>
-      </Container>
-
-      <div className="border-t border-stone-700">
-        <Container className="flex flex-col gap-2 py-5 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {branding.legalName}. Placeholder site for client content swap.
-          </p>
-          <p>Built for conversion · Mobile-first · No live payments</p>
-        </Container>
       </div>
     </footer>
-  );
-}
-
-function SocialLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="inline-flex size-10 items-center justify-center border border-stone-600 text-stone-200 transition hover:border-white hover:text-white"
-    >
-      {children}
-    </a>
   );
 }

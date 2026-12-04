@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/locations",
     "/catering",
     "/about",
-    "/gallery",
     "/contact",
   ];
 

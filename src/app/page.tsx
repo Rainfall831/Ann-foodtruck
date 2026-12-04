@@ -1,37 +1,36 @@
-import { BrandIntro } from "@/components/home/BrandIntro";
 import { CateringPromo } from "@/components/home/CateringPromo";
 import { FeaturedMenu } from "@/components/home/FeaturedMenu";
+import { HeadChef } from "@/components/home/HeadChef";
 import { Hero } from "@/components/home/Hero";
-import { Testimonials } from "@/components/home/Testimonials";
+import { RouteStrip } from "@/components/home/RouteStrip";
 import { TodayLocation } from "@/components/home/TodayLocation";
-import { UpcomingSchedule } from "@/components/home/UpcomingSchedule";
+import { Welcome } from "@/components/home/Welcome";
 import { pageMetadata } from "@/lib/seo";
 import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
-  "Bold street food on wheels",
-  "Ann's food truck — featured plates, today's location, catering, and sample testimonials. Placeholder content ready to swap.",
+  "Caribbean Dreamz Jamaican Food",
+  "Authentic Jamaican plates, catering trays, and Creamy Parmesan Penne from Caribbean Dreamz Jamaican Food in Brooklyn.",
   "/",
 );
 
 export default async function HomePage() {
   const repos = getRepositories();
-  const [featured, testimonials, config, locations] = await Promise.all([
-    repos.menu.getFeaturedItems(),
-    repos.content.getTestimonials(),
-    repos.schedule.getOperatingConfig(),
+  const [locations, about] = await Promise.all([
     repos.locations.getLocations(),
+    repos.content.getAbout(),
   ]);
+  const chef = about.team[0];
 
   return (
-    <>
+    <main id="main-content">
       <Hero />
-      <FeaturedMenu items={featured} />
-      <TodayLocation config={config} locations={locations} />
-      <UpcomingSchedule config={config} locations={locations} />
+      <RouteStrip />
+      <Welcome text={about.welcome} />
       <CateringPromo />
-      <Testimonials items={testimonials} />
-      <BrandIntro />
-    </>
+      <FeaturedMenu />
+      <TodayLocation locations={locations} />
+      {chef ? <HeadChef chef={chef} /> : null}
+    </main>
   );
 }

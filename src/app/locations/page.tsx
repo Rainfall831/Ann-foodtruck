@@ -3,24 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
-  "Locations & Schedule",
-  "Find Ann's food truck — today's stop, weekly schedule, festivals, and directions.",
+  "Locations",
+  "Monday through Saturday, 8:00 AM–6:00 PM, New York time. Closed Sundays.",
   "/locations",
 );
 
 export default async function LocationsPage() {
-  const repos = getRepositories();
-  const [config, locations, events] = await Promise.all([
-    repos.schedule.getOperatingConfig(),
-    repos.locations.getLocations(),
-    repos.locations.getEvents(),
-  ]);
-
-  return (
-    <LocationsPageContent
-      config={config}
-      locations={locations}
-      events={events}
-    />
-  );
+  const locations = await getRepositories().locations.getLocations();
+  return <LocationsPageContent locations={locations} />;
 }

@@ -1,19 +1,25 @@
 import { MenuPageContent } from "@/components/menu/MenuPageContent";
+import { MenuJsonLd } from "@/components/seo/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "Menu",
-  "Browse Ann's street-food menu — handhelds, bowls, sides, and drinks. Placeholder prices ready to replace.",
+  "Choose a Jamaican plate with the sides listed below. Call (631) 452-3383 to order.",
   "/menu",
 );
 
 export default async function MenuPage() {
   const repos = getRepositories();
-  const [categories, items] = await Promise.all([
-    repos.menu.getCategories(),
+  const [items, pasta] = await Promise.all([
     repos.menu.getItems(),
+    repos.menu.getSpecialtyPasta(),
   ]);
 
-  return <MenuPageContent categories={categories} items={items} />;
+  return (
+    <>
+      <MenuJsonLd />
+      <MenuPageContent items={items} pasta={pasta} />
+    </>
+  );
 }

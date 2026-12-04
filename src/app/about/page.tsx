@@ -4,7 +4,7 @@ import { getRepositories } from "@/repositories";
 
 export const metadata = pageMetadata(
   "About",
-  "The Ann's story, mission, food philosophy, and team — placeholder brand content ready to personalize.",
+  "Caribbean Dreamz brings authentic Jamaican plates to two weekly stops in Brooklyn.",
   "/about",
 );
 
